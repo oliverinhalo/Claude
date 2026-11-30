@@ -34,9 +34,9 @@ Audio waveform sync, video playback, auto-sync by speech recognition, translatio
 
 ## The four states
 
-| State   | Behaviour                                                                                  |
-| ------- | ------------------------------------------------------------------------------------------ |
-| Empty   | Never empty: sample loaded. "Clear" returns to a drop zone with the sample button.          |
-| Error   | Inline message: "No timestamps found — is this an .srt or .vtt?" Previous file is kept.     |
-| Slow    | Everything is synchronous and local; 20,000-cue files transform within a frame budget.      |
-| Offline | Nothing ever touches the network; the page works offline once loaded.                       |
+| State   | Behaviour                                                                               |
+| ------- | --------------------------------------------------------------------------------------- |
+| Empty   | Never empty: sample loaded. "Clear" returns to a drop zone with the sample button.      |
+| Error   | Inline message: "No timestamps found — is this an .srt or .vtt?" Previous file is kept. |
+| Slow    | Everything is synchronous and local; 20,000-cue files transform within a frame budget.  |
+| Offline | Nothing ever touches the network; the page works offline once loaded.                   |

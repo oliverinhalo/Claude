@@ -66,4 +66,44 @@ test.describe('accessibility', () => {
       ).toEqual([]);
     });
   }
+
+  test('core loop: shift the sample, download the retimed file', async ({ page }) => {
+    await page.goto('/');
+    await page.getByLabel(/move every line by/i).fill('-3');
+    await expect(page.getByText(/moves −3\.000 s/)).toBeVisible();
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /download sample\.retimed\.srt/i }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe('sample.retimed.srt');
+    const path = await download.path();
+    const text = (await import('node:fs')).readFileSync(path, 'utf8');
+    expect(text).toContain('00:00:01,200 --> 00:00:03,800');
+  });
+
+  test('upload a VTT, convert to SRT', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#file').setInputFiles({
+      name: 'talk.vtt',
+      mimeType: 'text/vtt',
+      buffer: Buffer.from('WEBVTT\n\n00:01.000 --> 00:02.000\nHi\n'),
+    });
+    await expect(page.getByText(/talk\.vtt/)).toBeVisible();
+    await page.getByLabel('.srt').check();
+    await expect(
+      page.getByRole('button', { name: /download talk\.retimed\.srt/i }),
+    ).toBeVisible();
+  });
+
+  test('sync-two-points mode computes a stretch and is axe-clean', async ({ page }) => {
+    await page.goto('/');
+    await page.getByText('Sync two points', { exact: true }).click();
+    await page.getByLabel('It really appears at').first().fill('0:00:01');
+    await page.getByLabel('It really appears at').nth(1).fill('0:03:00');
+    await expect(page.getByText(/stretched/)).toBeVisible();
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(
+      results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? '')),
+    ).toEqual([]);
+  });
 });

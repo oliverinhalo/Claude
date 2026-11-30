@@ -34,3 +34,37 @@ describe('App shell', () => {
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
 });
+
+describe('Retime core loop', () => {
+  it('loads a sample and shows before → after for a shift', async () => {
+    render(<App />);
+    expect(screen.getByText(/sample, so you can see/i)).toBeInTheDocument();
+    const shift = screen.getByLabelText(/move every line by/i);
+    await userEvent.clear(shift);
+    await userEvent.type(shift, '+1');
+    expect(screen.getByText(/moves \+1\.000 s/i)).toBeInTheDocument();
+    expect(screen.getAllByText('00:00:05,200').length).toBeGreaterThan(0);
+  });
+
+  it('explains an invalid shift instead of guessing', async () => {
+    render(<App />);
+    const shift = screen.getByLabelText(/move every line by/i);
+    await userEvent.clear(shift);
+    await userEvent.type(shift, 'soon');
+    expect(screen.getByText(/enter a shift like/i)).toBeInTheDocument();
+  });
+
+  it('rejects a non-subtitle paste and keeps the current file', async () => {
+    render(<App />);
+    await userEvent.click(screen.getByText(/paste subtitle text/i));
+    await userEvent.type(screen.getByLabelText(/subtitle text/i), 'hello world');
+    await userEvent.click(screen.getByRole('button', { name: /use this text/i }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/no timestamps found/i);
+    expect(screen.getByText(/sample\.srt/)).toBeInTheDocument();
+  });
+
+  it('names the output file with .retimed', () => {
+    render(<App />);
+    expect(screen.getByRole('button', { name: /sample\.retimed\.srt/ })).toBeInTheDocument();
+  });
+});

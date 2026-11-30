@@ -15,7 +15,8 @@ export function shiftMap(offsetMs: number): LinearMap {
 }
 
 export function fpsMap(from: number, to: number): MapResult {
-  if (!(from > 0) || !(to > 0)) return { ok: false, error: 'Frame rates must be positive numbers.' };
+  if (!(from > 0) || !(to > 0))
+    return { ok: false, error: 'Frame rates must be positive numbers.' };
   return { ok: true, map: { factor: from / to, offset: 0 } };
 }
 
@@ -25,7 +26,10 @@ export function twoPointMap(a: [number, number], b: [number, number]): MapResult
     return { ok: false, error: 'Pick two different lines — they start at the same time.' };
   }
   if ((b[0] - a[0]) * (b[1] - a[1]) <= 0) {
-    return { ok: false, error: 'The two lines would end up in the opposite order. Check the times.' };
+    return {
+      ok: false,
+      error: 'The two lines would end up in the opposite order. Check the times.',
+    };
   }
   const factor = (b[1] - a[1]) / (b[0] - a[0]);
   return { ok: true, map: { factor, offset: a[1] - factor * a[0] } };

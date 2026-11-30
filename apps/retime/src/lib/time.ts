@@ -14,7 +14,7 @@ export function formatTimecode(ms: number, sep: ',' | '.' = ','): string {
 export function parseCueTime(raw: string): number | null {
   const m = /^(?:(\d{1,3}):)?(\d{1,2}):(\d{1,2})[,.](\d{1,3})$/.exec(raw.trim());
   if (!m) return null;
-  const ms = Number(m[4]!.padEnd(3, '0'));
+  const ms = Number((m[4] ?? '0').padEnd(3, '0'));
   return Number(m[1] ?? 0) * 3_600_000 + Number(m[2]) * 60_000 + Number(m[3]) * 1000 + ms;
 }
 

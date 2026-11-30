@@ -22,7 +22,7 @@ const TIMING = /^\s*([\d:.,]+)\s*-->\s*([\d:.,]+)\s*(.*)$/;
 
 /** Parse an SRT or VTT document. Tolerant of BOMs, CRLF, missing indexes and junk blocks. */
 export function parseSubtitles(input: string): ParsedFile {
-  const text = input.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+  const text = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const format: SubFormat = /^\s*WEBVTT/.test(text) ? 'vtt' : 'srt';
   const blocks = text.split(/\n{2,}/);
   const cues: Cue[] = [];
@@ -31,21 +31,23 @@ export function parseSubtitles(input: string): ParsedFile {
   for (const block of blocks) {
     const lines = block.split('\n').filter((_, i, a) => !(i === a.length - 1 && _ === ''));
     const ti = lines.findIndex((l) => l.includes('-->'));
-    if (ti === -1) {
+    const timingLine = lines[ti];
+    if (ti === -1 || timingLine === undefined) {
       if (block.trim() && !/^\s*(WEBVTT|NOTE|STYLE|REGION)/.test(block)) skipped++;
       continue;
     }
-    const m = TIMING.exec(lines[ti]!);
-    const start = m ? parseCueTime(m[1]!) : null;
-    const end = m ? parseCueTime(m[2]!) : null;
+    const m = TIMING.exec(timingLine);
+    const start = parseCueTime(m?.[1] ?? '');
+    const end = parseCueTime(m?.[2] ?? '');
     if (!m || start === null || end === null) {
       skipped++;
       continue;
     }
-    const id = ti > 0 ? lines[ti - 1]!.trim() : undefined;
+    const id = ti > 0 ? lines[ti - 1]?.trim() : undefined;
     const cue: Cue = { start, end, text: lines.slice(ti + 1).join('\n') };
     if (format === 'vtt' && id && !/^\d+$/.test(id)) cue.id = id;
-    if (format === 'vtt' && m[3]!.trim()) cue.settings = m[3]!.trim();
+    const settings = (m[3] ?? '').trim();
+    if (format === 'vtt' && settings) cue.settings = settings;
     cues.push(cue);
   }
 

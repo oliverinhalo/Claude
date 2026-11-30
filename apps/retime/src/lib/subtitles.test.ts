@@ -3,7 +3,14 @@ import { parseSubtitles, serializeSubtitles, ParseError } from './subtitles';
 import { formatTimecode, parseHuman, parseCueTime } from './time';
 import { applyMap, fpsMap, shiftMap, twoPointMap } from './transform';
 
-const SRT = '﻿1\r\n00:00:01,000 --> 00:00:03,500\r\nHello\r\nthere\r\n\r\n2\r\n00:01:00,250 --> 00:01:02,000\r\nBye\r\n';
+const SRT =
+  '﻿1\r\n00:00:01,000 --> 00:00:03,500\r\nHello\r\nthere\r\n\r\n2\r\n00:01:00,250 --> 00:01:02,000\r\nBye\r\n';
+
+function at<T>(a: T[], i: number): T {
+  const v = a[i];
+  if (v === undefined) throw new Error(`no item ${i}`);
+  return v;
+}
 
 describe('parse', () => {
   it('reads SRT with BOM, CRLF and multi-line text', () => {
@@ -22,8 +29,14 @@ describe('parse', () => {
       'WEBVTT\n\nNOTE hi\n\nintro\n00:01.000 --> 00:02.500 align:start\nHi\n\nSTYLE\n::cue{}\n\n00:03.000 --> 00:04.000\nYo',
     );
     expect(p.format).toBe('vtt');
-    expect(p.cues[0]).toEqual({ start: 1000, end: 2500, text: 'Hi', id: 'intro', settings: 'align:start' });
-    expect(p.cues[1]!.start).toBe(3000);
+    expect(p.cues[0]).toEqual({
+      start: 1000,
+      end: 2500,
+      text: 'Hi',
+      id: 'intro',
+      settings: 'align:start',
+    });
+    expect(at(p.cues, 1).start).toBe(3000);
     expect(p.skipped).toBe(0);
   });
   it('rejects text with no timestamps', () => {
@@ -71,14 +84,14 @@ describe('transform', () => {
   it('shifts exactly', () => {
     const r = applyMap(cues, shiftMap(1500));
     expect(r.cues.map((c) => c.start)).toEqual([2500, 61750]);
-    expect(r.cues[0]!.text).toBe('Hello\nthere');
+    expect(at(r.cues, 0).text).toBe('Hello\nthere');
   });
   it('two-point sync maps anchors exactly and scales between', () => {
     const m = twoPointMap([1000, 2000], [60250, 120500]);
     if (!m.ok) throw new Error(m.error);
     const r = applyMap(cues, m.map);
-    expect(r.cues[0]!.start).toBe(2000);
-    expect(r.cues[1]!.start).toBe(120500);
+    expect(at(r.cues, 0).start).toBe(2000);
+    expect(at(r.cues, 1).start).toBe(120500);
   });
   it('rejects bad anchors', () => {
     expect(twoPointMap([5, 1], [5, 9]).ok).toBe(false);
@@ -96,8 +109,8 @@ describe('transform', () => {
   it('clamps and drops cues pushed below zero', () => {
     const r = applyMap(cues, shiftMap(-2000));
     expect(r.clamped).toBe(1);
-    expect(r.cues[0]!.start).toBe(0);
-    expect(r.cues[0]!.end).toBe(1500);
+    expect(at(r.cues, 0).start).toBe(0);
+    expect(at(r.cues, 0).end).toBe(1500);
     const d = applyMap(cues, shiftMap(-4000));
     expect(d.dropped).toBe(1);
     expect(d.cues).toHaveLength(1);
