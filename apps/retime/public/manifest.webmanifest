@@ -1,0 +1,17 @@
+{
+  "name": "Retime",
+  "short_name": "Retime",
+  "description": "Fix out-of-sync subtitles: shift, stretch and re-time an .srt or .vtt file in your browser, nothing uploaded.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfbfa",
+  "theme_color": "#0b0d10",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
