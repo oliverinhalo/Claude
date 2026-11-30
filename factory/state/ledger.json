@@ -137,6 +137,21 @@
       "signature_detail": "Tear-off calendar leaf showing the first occurrence; real VTIMEZONE derived from Intl",
       "paid_tier_hypothesis": "Multiple events per file, saved templates, hosted subscribable feeds, attendees",
       "notes": "Live at eventfile.pages.dev; verified by verify-live and a production download."
+    },
+    {
+      "week": 10,
+      "slug": "retime",
+      "name": "Retime",
+      "category": "editor",
+      "sentence": "Retime helps someone whose downloaded subtitles drift out of step with their video fix the timing of an .srt/.vtt file in under a minute, without uploading it to a sketchy site or installing desktop software.",
+      "repo": "oliverinhalo/retime",
+      "url": "https://retime-elk.pages.dev",
+      "host": "cloudflare-pages",
+      "shipped": "2026-11-30",
+      "score": 7,
+      "signature_detail": "Film-leader timeline strip showing every cue before and after the fix; sample file pre-loaded",
+      "paid_tier_hypothesis": "Batch/folder retime, waveform-assisted sync, ASS/SSA support",
+      "notes": "retime.pages.dev belongs to someone else; this app is at retime-elk.pages.dev. Verified by verify-live and a production download."
     }
   ]
 }

@@ -188,3 +188,7 @@ Mark shipped ideas with `✅ <slug>` and rejected ones with `✗ <reason>` inlin
 ## Run 2026-11-23 (week 47, second app)
 - **ICS builder** ✅ eventfile (generator)
 - **Eventfile follow-ups** — stable UID / re-download updates; multiple events per file; import an existing .ics to edit; subscribable feed. *(generator)*
+
+## Run 2026-11-30 (week 48)
+- **Subtitle resync** ✅ retime (editor)
+- **Retime follow-ups** — waveform-assisted sync; ASS/SSA; charset detection; batch files; pick any line in huge files. *(editor)*
