@@ -2,7 +2,7 @@
 
 Fix out-of-sync subtitles: shift, stretch and re-time an .srt or .vtt file in your browser, nothing uploaded.
 
-**[Open the app →](https://retime.pages.dev)**
+**[Open the app →](https://retime-elk.pages.dev)**
 
 No account. No tracking. Nothing leaves your browser.
 
