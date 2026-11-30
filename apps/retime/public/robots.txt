@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://retime.pages.dev/sitemap.xml
+Sitemap: https://retime-elk.pages.dev/sitemap.xml
