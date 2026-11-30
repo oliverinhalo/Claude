@@ -45,7 +45,7 @@ export function parseSubtitles(input: string): ParsedFile {
     }
     const id = ti > 0 ? lines[ti - 1]?.trim() : undefined;
     const cue: Cue = { start, end, text: lines.slice(ti + 1).join('\n') };
-    if (format === 'vtt' && id && !/^\d+$/.test(id)) cue.id = id;
+    if (format === 'vtt' && id) cue.id = id;
     const settings = (m[3] ?? '').trim();
     if (format === 'vtt' && settings) cue.settings = settings;
     cues.push(cue);

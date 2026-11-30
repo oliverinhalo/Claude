@@ -2,7 +2,10 @@ import type { Cue } from '../lib/subtitles';
 
 /** Film-leader strip: each cue is a tick. Faint row = before, accent row = after. */
 export function Timeline({ before, after }: { before: Cue[]; after: Cue[] }) {
-  const max = Math.max(1, ...before.map((c) => c.end), ...after.map((c) => c.end));
+  // A loop, not Math.max(...spread): spreading 100k+ cues overflows the call stack.
+  let max = 1;
+  for (const c of before) if (c.end > max) max = c.end;
+  for (const c of after) if (c.end > max) max = c.end;
   const tick = (c: Cue, y: number, cls: string, i: number) => (
     <rect
       key={`${cls}${i}`}

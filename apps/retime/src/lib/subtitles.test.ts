@@ -116,3 +116,24 @@ describe('transform', () => {
     expect(d.cues).toHaveLength(1);
   });
 });
+
+describe('QA regressions', () => {
+  it('keeps numeric VTT cue ids through a round trip', () => {
+    const src = 'WEBVTT\n\n7\n00:01.000 --> 00:02.000 align:start\nHi\n';
+    const p = parseSubtitles(src);
+    expect(p.cues[0]?.id).toBe('7');
+    expect(parseSubtitles(serializeSubtitles(p.cues, 'vtt')).cues).toEqual(p.cues);
+  });
+  it('treats a comma as a decimal separator in plain numbers', () => {
+    expect(parseHuman('1,5')).toBe(1500);
+    expect(parseHuman('-2,5s')).toBe(-2500);
+  });
+  it('round-trips hours beyond 999', () => {
+    const cues = [{ start: 4_000_000_000, end: 4_000_001_000, text: 'x' }];
+    expect(parseSubtitles(serializeSubtitles(cues, 'srt')).cues).toEqual(cues);
+  });
+  it('rejects two anchors set to the same time', () => {
+    const r = twoPointMap([1000, 5000], [9000, 5000]);
+    expect(r.ok).toBe(false);
+  });
+});

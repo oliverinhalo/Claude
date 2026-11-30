@@ -68,3 +68,13 @@ describe('Retime core loop', () => {
     expect(screen.getByRole('button', { name: /sample\.retimed\.srt/ })).toBeInTheDocument();
   });
 });
+
+describe('Clear', () => {
+  it('returns to a drop zone with a sample button, and the sample comes back', async () => {
+    render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.queryByText(/What is wrong/)).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Use the sample' }));
+    expect(screen.getByText(/What is wrong/)).toBeInTheDocument();
+  });
+});

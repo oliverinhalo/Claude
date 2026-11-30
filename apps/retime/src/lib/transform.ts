@@ -25,6 +25,12 @@ export function twoPointMap(a: [number, number], b: [number, number]): MapResult
   if (a[0] === b[0]) {
     return { ok: false, error: 'Pick two different lines — they start at the same time.' };
   }
+  if (a[1] === b[1]) {
+    return {
+      ok: false,
+      error: 'Both lines are set to the same time — they need different times.',
+    };
+  }
   if ((b[0] - a[0]) * (b[1] - a[1]) <= 0) {
     return {
       ok: false,

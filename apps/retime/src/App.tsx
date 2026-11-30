@@ -44,6 +44,14 @@ const MODES: { id: Mode; label: string; hint: string }[] = [
   { id: 'fps', label: 'Frame rate', hint: 'Made for a different frame rate than your video.' },
 ];
 
+/** Indexes offered in a line picker: the first 2000, plus the current choice so it is never hidden. */
+function selectable(count: number, selected: number): number[] {
+  const n = Math.min(count, 2000);
+  const out = Array.from({ length: n }, (_, i) => i);
+  if (selected >= n && selected < count) out.push(selected);
+  return out;
+}
+
 function load(name: string, text: string): Loaded {
   return { name, file: parseSubtitles(text) };
 }
@@ -246,6 +254,19 @@ export function App() {
                 Choose a .srt or .vtt file
               </button>
               <span className="text-sm text-[var(--text-muted)]">or drop it here.</span>
+              {loaded ? (
+                <button type="button" className={btn} onClick={() => setLoaded(null)}>
+                  Clear
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={btn}
+                  onClick={() => accept(SAMPLE_NAME, SAMPLE)}
+                >
+                  Use the sample
+                </button>
+              )}
               {loaded && (
                 <p className="basis-full text-sm text-[var(--text-muted)]" aria-live="polite">
                   <strong className="font-mono font-medium text-[var(--text)]">
@@ -391,7 +412,7 @@ export function App() {
                             value={idx}
                             onChange={(e) => setIdx(Number(e.target.value))}
                           >
-                            {cues.slice(0, 2000).map((_, i) => (
+                            {selectable(cues.length, idx).map((i) => (
                               <option key={i} value={i}>
                                 {lineLabel(i)}
                               </option>
@@ -513,7 +534,12 @@ export function App() {
                   >
                     Download {outName}
                   </button>
-                  <button type="button" className={btn} onClick={() => void copy()}>
+                  <button
+                    type="button"
+                    className={btn}
+                    onClick={() => void copy()}
+                    disabled={result.cues.length === 0}
+                  >
                     {copied ? 'Copied' : 'Copy text'}
                   </button>
                 </div>
