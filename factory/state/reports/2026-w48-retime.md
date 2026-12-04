@@ -19,3 +19,7 @@ Sync line picker lists only the first 2000 lines plus current choice; UTF-8 only
 
 ## Score: 7/10
 Works, tested, verified live incl. a production download. Would do differently: run the real ideation pass, and have the scaffold derive canonical URLs from the actual host.
+
+## Follow-up run (2026-12-04, CONTINUE mode)
+Lighthouse measured against the live URL (mobile default): first run perf 0.77 (TBT 1,060 ms, cold-start noise), then 1.00 / 1.00 on two reruns (TBT 0 ms); accessibility, best-practices, SEO 1.00. The "Lighthouse not yet measured" gap is closed; no code change needed. ai-detector re-measured at perf 1.00 too.
+Not done, and not worth inventing: ai-detector's remaining gap (trained model + real labelled data) is a multi-run job. Nothing further this run.
