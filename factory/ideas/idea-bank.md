@@ -192,3 +192,7 @@ Mark shipped ideas with `✅ <slug>` and rejected ones with `✗ <reason>` inlin
 ## Run 2026-11-30 (week 48)
 - **Subtitle resync** ✅ retime (editor)
 - **Retime follow-ups** — waveform-assisted sync; ASS/SSA; charset detection; batch files; pick any line in huge files. *(editor)*
+
+## Run 2026-12-07 (week 49)
+- **Word count by deadline** ✅ wordpace (writing-tool)
+- **Wordpace follow-ups** — multiple projects; cross-tab merge; sync; export log; Lighthouse measurement. *(writing-tool)*
