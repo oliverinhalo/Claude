@@ -91,7 +91,8 @@ export function computePace(plan: Plan, today: string): Pace {
   if (diffDays(today, plan.start) > 0) {
     const first = nextWriting(plan, plan.start);
     const daysLeft = first ? writingDays(plan, first, plan.deadline) : 0;
-    const quota = daysLeft > 0 ? Math.ceil((plan.target - plan.baseline) / daysLeft) : remaining;
+    const quota =
+      daysLeft > 0 ? Math.ceil((plan.target - plan.baseline) / daysLeft) : remaining;
     return { ...base, phase: 'upcoming', quota, leftToday: 0, daysLeft, nextWritingDay: first };
   }
   if (diffDays(today, plan.deadline) < 0) {
@@ -186,7 +187,8 @@ export function validateSetup(input: {
   const errors: Validation['errors'] = {};
   if (!Number.isInteger(input.target) || input.target <= 0)
     errors.target = 'Enter a target above zero.';
-  else if (input.target > MAX_WORDS) errors.target = 'That is over ten million words. Try a smaller target.';
+  else if (input.target > MAX_WORDS)
+    errors.target = 'That is over ten million words. Try a smaller target.';
   if (!Number.isInteger(input.baseline) || input.baseline < 0)
     errors.baseline = 'Words already written can be zero, not negative.';
   else if (!errors.target && input.baseline >= input.target)
@@ -194,7 +196,8 @@ export function validateSetup(input: {
   if (diffDays(input.start, input.deadline) < 0)
     errors.deadline = 'The deadline is before the start date.';
   else if (input.rest.length >= 7 || writingDays(input, input.start, input.deadline) === 0)
-    errors.deadline = 'No writing days fall before the deadline. Remove a rest day or move the deadline.';
+    errors.deadline =
+      'No writing days fall before the deadline. Remove a rest day or move the deadline.';
   if (input.title.length > 120) errors.title = 'Keep the title under 120 characters.';
   return { ok: Object.keys(errors).length === 0, errors };
 }

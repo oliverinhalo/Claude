@@ -25,7 +25,7 @@
 
   --danger: #a4332b;
   --success: #2f6b46;
-  --font-serif: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-serif: Charter, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
   /* Semantic layer — this is what components use. */
   --surface: var(--n-50);
@@ -90,7 +90,7 @@
     --border-strong: #353b44;
     --text: #e9ecef;
     --text-muted: #a0a8b3;
-    --text-faint: #7e828b;
+    --text-faint: #8c909a;
     --accent: #f08a74;
     --accent-text: #12151c;
     --focus: #f08a74;
@@ -109,7 +109,7 @@
   --border-strong: #353b44;
   --text: #e9ecef;
   --text-muted: #a0a8b3;
-  --text-faint: #7e828b;
+  --text-faint: #8c909a;
   --accent: #f08a74;
   --accent-text: #12151c;
   --focus: #f08a74;

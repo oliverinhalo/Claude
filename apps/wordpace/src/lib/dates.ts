@@ -4,10 +4,8 @@ const RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 export function isISODate(value: unknown): value is string {
   if (typeof value !== 'string') return false;
-  const m = RE.exec(value);
-  if (!m) return false;
-  const d = new Date(Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!));
-  return toISO(d) === value;
+  if (!RE.test(value)) return false;
+  return toISO(parse(value)) === value;
 }
 
 function toISO(d: Date): string {
@@ -15,8 +13,8 @@ function toISO(d: Date): string {
 }
 
 function parse(iso: string): Date {
-  const m = RE.exec(iso)!;
-  return new Date(Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!));
+  const [y = 1970, m = 1, d = 1] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
 }
 
 export function todayISO(now: Date = new Date()): string {

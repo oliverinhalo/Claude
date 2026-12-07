@@ -1,12 +1,39 @@
+import { useEffect, useMemo, useState } from 'react';
 import { ThemeToggle } from './components/ThemeToggle';
+import { SetupForm } from './components/SetupForm';
+import { Dashboard } from './components/Dashboard';
+import { addWords, store, undoLast } from './lib/plan';
+import { todayISO } from './lib/dates';
+import type { Plan } from './lib/pace';
 
-/**
- * The application shell.
- *
- * Phase 5 replaces the contents of <main>. Keep the landmarks, the skip link,
- * the single h1, and the footer — the accessibility gate depends on them.
- */
 export function App() {
+  const initial = useMemo(() => store.load(), []);
+  const [plan, setPlan] = useState<Plan | null>(initial.value.plan);
+  const [editing, setEditing] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [today, setToday] = useState(todayISO());
+
+  // Re-derive "today" when the tab regains focus, so leaving it open overnight is safe.
+  useEffect(() => {
+    const refresh = () => setToday(todayISO());
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
+
+  function commit(next: Plan | null) {
+    setPlan(next);
+    if (next === null) {
+      store.clear();
+      setSaveFailed(false);
+    } else setSaveFailed(!store.save({ plan: next }));
+  }
+
+  const showSetup = plan === null || editing;
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -15,41 +42,70 @@ export function App() {
 
       <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
         <header className="flex items-center justify-between gap-4 py-6">
-          <span className="font-mono text-sm tracking-tight text-[var(--text-faint)]">
-            wordpace
+          <span className="font-[family-name:var(--font-serif)] text-lg font-semibold tracking-tight">
+            Wordpace
           </span>
           <ThemeToggle />
         </header>
 
-        <main id="main" className="flex-1 py-8">
-          <h1 className="text-[length:var(--t-3xl)] leading-tight font-semibold tracking-tight text-balance">
-            Wordpace
-          </h1>
-          <p className="mt-4 max-w-prose text-[length:var(--t-lg)] text-[var(--text-muted)] text-pretty">
-            Set a word target and a deadline; get today's number, recalculated every time you
-            write.
-          </p>
-
-          <section
-            aria-labelledby="start-here"
-            className="mt-10 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-raised)] p-6 shadow-[var(--shadow-sm)]"
-          >
-            <h2 id="start-here" className="text-[length:var(--t-lg)] font-semibold">
-              Scaffold ready
-            </h2>
-            <p className="mt-2 text-[var(--text-muted)]">
-              Strict TypeScript, design tokens with a real dark mode, versioned local
-              persistence that survives corrupt data, unit tests, an end-to-end smoke test, and
-              an accessibility audit are all wired up. Build the core loop from{' '}
-              <code className="font-mono text-sm">docs/SPEC.md</code>, then replace this
-              section.
+        <main id="main" className="flex-1 py-4">
+          {initial.status === 'recovered' && plan === null && (
+            <p
+              role="status"
+              className="mb-4 rounded-[var(--radius)] border border-[var(--border-strong)] p-3"
+            >
+              Your saved plan could not be read ({initial.reason}), so Wordpace started fresh.
             </p>
-          </section>
+          )}
+          {saveFailed && (
+            <p
+              role="alert"
+              className="mb-4 rounded-[var(--radius)] border border-[var(--danger)] p-3 text-[var(--danger)]"
+            >
+              This browser would not save your progress. It will be lost when you close the tab.
+            </p>
+          )}
+
+          <h1 className="font-[family-name:var(--font-serif)] text-[length:var(--t-3xl)] leading-tight font-semibold tracking-tight text-balance">
+            {showSetup
+              ? plan
+                ? 'Edit your plan'
+                : 'How many words, by when?'
+              : 'Today’s number'}
+          </h1>
+          {showSetup && !plan && (
+            <p className="mt-3 max-w-prose text-[length:var(--t-lg)] text-[var(--text-muted)] text-pretty">
+              Set a target and a deadline. Wordpace tells you what to write today, and
+              recalculates every time you log words.
+            </p>
+          )}
+
+          {showSetup ? (
+            <SetupForm
+              {...(plan ? { initial: plan } : {})}
+              {...(plan ? { onCancel: () => setEditing(false) } : {})}
+              onSave={(p) => {
+                commit(p);
+                setEditing(false);
+              }}
+            />
+          ) : (
+            plan && (
+              <Dashboard
+                plan={plan}
+                today={today}
+                onAdd={(w) => commit(addWords(plan, today, w))}
+                onUndo={() => commit(undoLast(plan))}
+                onEdit={() => setEditing(true)}
+                onReset={() => commit(null)}
+              />
+            )
+          )}
         </main>
 
         <footer className="border-t border-[var(--border)] py-6 text-sm text-[var(--text-faint)]">
           <p>
-            Runs entirely in your browser. Your data never leaves this device.{' '}
+            Runs entirely in your browser. Your plan never leaves this device.{' '}
             <a
               className="underline decoration-[var(--border-strong)] underline-offset-2 hover:text-[var(--text)]"
               href="https://github.com/oliverinhalo/wordpace"

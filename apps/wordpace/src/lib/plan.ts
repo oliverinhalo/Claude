@@ -38,7 +38,9 @@ export const isPlan = (v: unknown): v is Plan => {
 };
 
 export const isState = (v: unknown): v is State =>
-  typeof v === 'object' && v !== null && (v as State).plan !== undefined &&
+  typeof v === 'object' &&
+  v !== null &&
+  (v as State).plan !== undefined &&
   ((v as State).plan === null || isPlan((v as State).plan));
 
 export const store = createStore<State>({

@@ -30,6 +30,20 @@ test.describe('smoke', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
+  test('core loop works by keyboard and survives reload', async ({ page }) => {
+    await page.goto('/');
+    await page.getByLabel(/target, in words/i).fill('3000');
+    await page.getByLabel(/target, in words/i).press('Enter');
+    await expect(page.getByTestId('headline')).toBeVisible();
+    const words = page.getByLabel(/words you just wrote/i);
+    await words.fill('40');
+    await words.press('Enter');
+    await expect(page.getByText(/words to go today/i)).toBeVisible();
+    await page.reload();
+    await expect(page.getByLabel(/words you just wrote/i)).toBeVisible();
+    await expect(page.getByTestId('headline')).toHaveText('60');
+  });
+
   test('does not scroll horizontally at 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/');

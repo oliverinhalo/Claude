@@ -82,3 +82,39 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Buttons */
+.btn {
+  min-height: 2.75rem;
+  padding: 0 var(--s-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--dur-state),
+    border-color var(--dur-state);
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+label,
+legend {
+  font-weight: 500;
+}

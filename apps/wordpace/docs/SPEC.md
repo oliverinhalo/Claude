@@ -44,12 +44,12 @@ Projected finish date at your recent pace, and ahead/behind versus an even plan.
 
 ## The four states
 
-| State   | Behaviour |
-| ------- | --------- |
+| State   | Behaviour                                                                                                     |
+| ------- | ------------------------------------------------------------------------------------------------------------- |
 | Empty   | Setup form with a sensible default (30 days, 50,000 words) pre-filled so it can be submitted in one keypress. |
-| Error   | Inline field-level messages; storage-failure banner says progress will not survive closing the tab. |
-| Slow    | Everything is synchronous and local; nothing to wait for. |
-| Offline | Works fully offline after first load; no network calls at all. |
+| Error   | Inline field-level messages; storage-failure banner says progress will not survive closing the tab.           |
+| Slow    | Everything is synchronous and local; nothing to wait for.                                                     |
+| Offline | Works fully offline after first load; no network calls at all.                                                |
 
 ## The one thing that must be excellent
 

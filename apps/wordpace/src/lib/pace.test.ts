@@ -101,7 +101,14 @@ describe('log editing', () => {
 });
 
 describe('validation', () => {
-  const ok = { title: '', target: 1000, baseline: 0, start: '2026-11-01', deadline: '2026-11-10', rest: [] };
+  const ok = {
+    title: '',
+    target: 1000,
+    baseline: 0,
+    start: '2026-11-01',
+    deadline: '2026-11-10',
+    rest: [],
+  };
   it('accepts a sane plan', () => expect(validateSetup(ok).ok).toBe(true));
   it('rejects bad targets and dates', () => {
     expect(validateSetup({ ...ok, target: 0 }).errors.target).toBeTruthy();
