@@ -2,7 +2,7 @@
 
 Set a word target and a deadline; get today's number, recalculated every time you write.
 
-**[Open the app →](https://wordpace.pages.dev)**
+**[Open the app →](https://wordpace-76x.pages.dev)**
 
 No account. No tracking. Nothing leaves your browser.
 
@@ -35,7 +35,6 @@ npm run dev
 
 ## How it works
 
-<!-- Replace: the interesting mechanism, if there is one. -->
 
 Everything runs client-side. State is persisted to `localStorage` through a
 versioned store that migrates old data and recovers from corrupt data rather
@@ -43,7 +42,7 @@ than failing — see `src/lib/storage.ts`.
 
 ## Roadmap
 
-<!-- Replace: what a heavier user would want next. -->
+Possible next steps: several projects at once, a syncing option, and import from a word-count export.
 
 ## Licence
 

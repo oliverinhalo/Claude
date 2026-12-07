@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wordpace.pages.dev/sitemap.xml
+Sitemap: https://wordpace-76x.pages.dev/sitemap.xml
