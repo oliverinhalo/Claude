@@ -1,0 +1,17 @@
+{
+  "name": "Wordpace",
+  "short_name": "Wordpace",
+  "description": "Set a word target and a deadline; get today's number, recalculated every time you write.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#12151c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

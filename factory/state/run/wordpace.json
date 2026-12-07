@@ -1,0 +1,12 @@
+{
+  "slug": "wordpace",
+  "week": 11,
+  "status": "in_progress",
+  "started": "2026-12-07T21:00:38Z",
+  "updated": "2026-12-07T21:02:15Z",
+  "last_completed_phase": "build",
+  "next_action": "UI: App.tsx setup + dashboard, e2e, copy, og.png",
+  "decisions": [],
+  "blockers": [],
+  "live_url": null
+}
