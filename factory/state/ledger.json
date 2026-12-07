@@ -152,6 +152,21 @@
       "signature_detail": "Film-leader timeline strip showing every cue before and after the fix; sample file pre-loaded",
       "paid_tier_hypothesis": "Batch/folder retime, waveform-assisted sync, ASS/SSA support",
       "notes": "retime.pages.dev belongs to someone else; this app is at retime-elk.pages.dev. Verified by verify-live and a production download."
+    },
+    {
+      "week": 11,
+      "slug": "wordpace",
+      "name": "Wordpace",
+      "category": "writing-tool",
+      "sentence": "Wordpace helps a writer with a deadline know exactly how many words to write today in ten seconds, without redoing the spreadsheet maths every evening.",
+      "repo": "oliverinhalo/wordpace",
+      "url": "https://wordpace-76x.pages.dev",
+      "host": "cloudflare-pages",
+      "shipped": "2026-12-07",
+      "score": 7,
+      "signature_detail": "Daily number inside a progress ring, re-derived from the log every time",
+      "paid_tier_hypothesis": "Multiple projects, sync across devices, export",
+      "notes": "wordpace.pages.dev belongs to someone else; this app is at wordpace-76x.pages.dev. Verified by verify-live and a production core-loop plus offline-reload run."
     }
   ]
 }
