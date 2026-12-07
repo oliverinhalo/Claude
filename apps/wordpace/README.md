@@ -1,6 +1,6 @@
-# **APP_NAME**
+# Wordpace
 
-**APP_DESCRIPTION**
+Set a word target and a deadline; get today's number, recalculated every time you write.
 
 **[Open the app →](https://wordpace.pages.dev)**
 
@@ -10,11 +10,11 @@ No account. No tracking. Nothing leaves your browser.
 
 ## What it does
 
-<!-- Replace: two or three sentences a stranger understands, and a screenshot. -->
+Enter a target, a deadline and any rest days. Wordpace shows how many words to write today. Log what you wrote and tomorrow's number adjusts: behind raises it, ahead lowers it. It also shows your projected finish date and how far ahead or behind an even plan you are.
 
 ## Why it exists
 
-<!-- Replace: the specific problem, and what people do today instead. -->
+Writers on a deadline (NaNoWriMo, a thesis, a manuscript) usually redo the spreadsheet arithmetic each evening. Wordpace does it for you, with nothing to sign up for. Your plan stays in your browser's localStorage, and the app works offline after the first load.
 
 ## Running it locally
 

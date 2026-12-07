@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { addDays, formatDate } from '../lib/dates';
+import { addDays, formatDate, parseWords } from '../lib/dates';
 import { computePace, dayTotal, type Plan } from '../lib/pace';
 
 const fmt = (n: number) => Math.round(n).toLocaleString();
@@ -36,8 +36,8 @@ export function Dashboard({
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    const n = Number(value.replace(/[,\s]/g, ''));
-    if (!value.trim() || !Number.isInteger(n) || n === 0 || Math.abs(n) > 1_000_000) {
+    const n = parseWords(value);
+    if (n === null || n === 0 || Math.abs(n) > 1_000_000) {
       setMsg('Enter a whole number of words, like 450 (or -50 to correct).');
       return;
     }
@@ -85,7 +85,9 @@ export function Dashboard({
 
   return (
     <div className="mt-8">
-      {plan.title && <p className="text-[var(--text-muted)]">{plan.title}</p>}
+      {plan.title && (
+        <p className="text-[var(--text-muted)] [overflow-wrap:anywhere]">{plan.title}</p>
+      )}
 
       <section
         aria-label="Today"

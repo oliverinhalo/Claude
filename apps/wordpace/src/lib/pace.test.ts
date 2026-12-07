@@ -127,3 +127,16 @@ describe('stored state validation', () => {
     expect(isState({ plan: base() })).toBe(true);
   });
 });
+
+import { parseWords } from './dates';
+describe('parseWords', () => {
+  it('accepts plain and grouped integers', () => {
+    expect(parseWords('1500')).toBe(1500);
+    expect(parseWords(' 1,500 ')).toBe(1500);
+    expect(parseWords('-50')).toBe(-50);
+  });
+  it('rejects ambiguous or non-integer input', () => {
+    for (const bad of ['1,5', '1e3', '12.5', '', 'abc', '50000,5'])
+      expect(parseWords(bad)).toBeNull();
+  });
+});

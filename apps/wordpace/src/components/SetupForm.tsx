@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { addDays, todayISO } from '../lib/dates';
+import { addDays, parseWords, todayISO } from '../lib/dates';
 import { validateSetup, type Plan } from '../lib/pace';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -29,8 +29,8 @@ export function SetupForm({
     e.preventDefault();
     const input = {
       title: title.trim(),
-      target: Number(target.replace(/[,\s]/g, '')),
-      baseline: Number(baseline.replace(/[,\s]/g, '') || 0),
+      target: parseWords(target) ?? Number.NaN,
+      baseline: baseline.trim() === '' ? 0 : (parseWords(baseline) ?? Number.NaN),
       start,
       deadline,
       rest,
@@ -56,7 +56,7 @@ export function SetupForm({
           id="title"
           className={field}
           value={title}
-          maxLength={200}
+          maxLength={120}
           onChange={(e) => setTitle(e.target.value)}
           aria-describedby={errors.title ? 'title-err' : undefined}
           placeholder="The novel, the thesis, the grant"
@@ -120,7 +120,7 @@ export function SetupForm({
           {DAYS.map((d, i) => (
             <label
               key={d}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--accent)] has-[:checked]:text-[var(--accent-text)]"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--surface-raised)] px-3 has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--accent)] has-[:checked]:text-[var(--accent-text)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]"
             >
               <input
                 type="checkbox"

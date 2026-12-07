@@ -17,8 +17,10 @@ export function App() {
   useEffect(() => {
     const refresh = () => setToday(todayISO());
     window.addEventListener('focus', refresh);
+    const tick = window.setInterval(refresh, 60_000);
     document.addEventListener('visibilitychange', refresh);
     return () => {
+      window.clearInterval(tick);
       window.removeEventListener('focus', refresh);
       document.removeEventListener('visibilitychange', refresh);
     };

@@ -81,3 +81,15 @@ test.describe('accessibility', () => {
     });
   }
 });
+
+test('a long unbroken title does not overflow at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  await page.getByLabel(/what are you writing/i).fill('Longtitle'.repeat(13));
+  await page.getByLabel(/target, in words/i).press('Enter');
+  await expect(page.getByTestId('headline')).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

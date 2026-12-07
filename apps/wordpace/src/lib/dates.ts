@@ -48,3 +48,11 @@ export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = {}): 
     ...opts,
   }).format(parse(iso));
 }
+
+/** Strict whole-number parser: "1,500" and "1500" yes; "1,5", "1e3", "12.5", "" no. */
+export function parseWords(input: string): number | null {
+  const t = input.trim();
+  if (!/^-?(\d{1,3}(,\d{3})+|\d+)$/.test(t)) return null;
+  const n = Number(t.replace(/,/g, ''));
+  return Number.isSafeInteger(n) ? n : null;
+}
