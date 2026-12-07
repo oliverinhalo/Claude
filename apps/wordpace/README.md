@@ -35,7 +35,6 @@ npm run dev
 
 ## How it works
 
-
 Everything runs client-side. State is persisted to `localStorage` through a
 versioned store that migrates old data and recovers from corrupt data rather
 than failing — see `src/lib/storage.ts`.
