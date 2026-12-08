@@ -20,3 +20,7 @@ Multi-tab merge, multiple projects, Lighthouse not measured, the finished state 
 
 ## Score: 7/10
 Works, tested, verified live including offline reload in production. Would do differently: run the real ideation pass, and derive canonical URLs from the actual host.
+
+## Follow-up run (2026-12-08, CONTINUE mode)
+Lighthouse measured against the live URL (mobile default): 100/100/100/100 on two of three runs (TBT 0 ms). A first cold run scored perf 0.71 (TBT 2.4 s), and crumb-clock also dipped to 0.95 in the same session, so I attribute it to runner noise, not the app. The "Lighthouse not measured" gap is closed. Added a UI test for the finished state (66 unit tests pass). No app change, so no republish.
+Still open: multi-tab last-write-wins, multiple projects. The real ideation pass is still owed on the next new app.

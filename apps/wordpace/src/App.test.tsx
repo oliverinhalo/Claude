@@ -55,6 +55,18 @@ describe('core loop', () => {
     expect(screen.getByText(/done for today/i)).toBeInTheDocument();
   });
 
+  it('shows the finished state once the whole target is logged', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const target = screen.getByLabelText(/target, in words/i);
+    await user.clear(target);
+    await user.type(target, '1000');
+    await setup(user);
+    await user.type(screen.getByLabelText(/words you just wrote/i), '1000{Enter}');
+    expect(screen.getByTestId('headline')).toHaveTextContent('✓');
+    expect(screen.getByText(/target reached: 1,000 words/i)).toBeInTheDocument();
+  });
+
   it('rejects an invalid target without saving', async () => {
     const user = userEvent.setup();
     render(<App />);
