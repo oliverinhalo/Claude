@@ -26,6 +26,16 @@ export function App() {
     };
   }, []);
 
+  // Another tab changed the plan: adopt it instead of overwriting it on the next write.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== store.key && e.key !== null) return;
+      setPlan(store.load().value.plan);
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   function commit(next: Plan | null) {
     setPlan(next);
     if (next === null) {
