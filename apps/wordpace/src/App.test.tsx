@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { store } from './lib/plan';
 import { App } from './App';
 
 beforeEach(() => localStorage.clear());
@@ -101,5 +102,35 @@ describe('core loop', () => {
     await user.click(screen.getByRole('button', { name: /yes, delete/i }));
     expect(screen.getByLabelText(/target, in words/i)).toBeInTheDocument();
     expect(localStorage.getItem('wordpace:state')).toBeNull();
+  });
+});
+
+describe('cross-tab sync', () => {
+  it('adopts a plan written by another tab', async () => {
+    localStorage.clear();
+    const { unmount } = render(<App />);
+    expect(screen.queryByText(/Other tab novel/)).toBeNull();
+    localStorage.setItem(
+      store.key,
+      JSON.stringify({
+        v: store.version,
+        d: {
+          plan: {
+            title: 'Other tab novel',
+            target: 5000,
+            baseline: 0,
+            start: '2026-12-01',
+            deadline: '2027-12-01',
+            rest: [],
+            log: [],
+          },
+        },
+      }),
+    );
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: store.key }));
+    });
+    expect(await screen.findByText(/Other tab novel/)).toBeTruthy();
+    unmount();
   });
 });
