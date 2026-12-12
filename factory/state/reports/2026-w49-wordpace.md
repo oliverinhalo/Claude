@@ -27,3 +27,6 @@ Still open: multi-tab last-write-wins, multiple projects. The real ideation pass
 
 ## Follow-up run (2026-12-11, CONTINUE mode)
 Closed the multi-tab gap: the app now listens for the `storage` event and adopts a plan written by another tab, so a stale tab no longer overwrites newer progress on its next write. Added a unit test. Gate 9/9, republished, verify-live all green. Still open: multiple projects. Inbox and queue were empty. ai-detector (6/10) remains the lowest score; closing it needs real labelled data and a model, a multi-run job.
+
+## Follow-up run (2026-12-12, CONTINUE mode)
+No interrupted run, empty inbox and queue. All 11 apps are live and the gate is green. The remaining gaps are multiple projects (wordpace) and a trained model with real labelled data (ai-detector, 6/10), both multi-run work. Nothing further done; ended deliberately.
