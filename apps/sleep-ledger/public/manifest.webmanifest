@@ -1,0 +1,17 @@
+{
+  "name": "Sleep Ledger",
+  "short_name": "Sleep Ledger",
+  "description": "Log your nights; see your sleep debt and the earliest realistic date you're back to even.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfbfa",
+  "theme_color": "#0b0d10",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "sleep-ledger",
+  "week": 12,
+  "status": "in_progress",
+  "started": "2026-12-15T04:02:48Z",
+  "updated": "2026-12-15T04:02:48Z",
+  "last_completed_phase": "select",
+  "next_action": "Write docs/SPEC.md, then build src/lib/debt.ts with tests",
+  "decisions": [],
+  "blockers": [],
+  "live_url": null
+}
