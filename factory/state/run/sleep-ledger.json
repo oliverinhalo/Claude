@@ -1,11 +1,11 @@
 {
   "slug": "sleep-ledger",
   "week": 12,
-  "status": "in_progress",
+  "status": "complete",
   "started": "2026-12-15T04:02:48Z",
-  "updated": "2026-12-15T04:13:27Z",
-  "last_completed_phase": "polish",
-  "next_action": "Run publish.sh sleep-ledger --watch, verify-live, then ledger.sh add",
+  "updated": "2026-12-15T04:17:20Z",
+  "last_completed_phase": "complete",
+  "next_action": "Shipped; nothing further",
   "decisions": [],
   "blockers": [],
   "live_url": null

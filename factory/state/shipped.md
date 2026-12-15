@@ -13,7 +13,8 @@
 | 9 | **Eventfile** | Eventfile helps a club secretary or team organiser write one recurring event and get a correct .ics file in under a minute, without hand-editing RRULE text or trusting an ad-laden generator. | [open](https://eventfile.pages.dev) | [oliverinhalo/eventfile](https://github.com/oliverinhalo/eventfile) | 7/10 |
 | 10 | **Retime** | Retime helps someone whose downloaded subtitles drift out of step with their video fix the timing of an .srt/.vtt file in under a minute, without uploading it to a sketchy site or installing desktop software. | [open](https://retime-elk.pages.dev) | [oliverinhalo/retime](https://github.com/oliverinhalo/retime) | 7/10 |
 | 11 | **Wordpace** | Wordpace helps a writer with a deadline know exactly how many words to write today in ten seconds, without redoing the spreadsheet maths every evening. | [open](https://wordpace-76x.pages.dev) | [oliverinhalo/wordpace](https://github.com/oliverinhalo/wordpace) | 7/10 |
+| 12 | **Sleep Ledger** | Sleep Ledger helps a shift worker or new parent keep a running tally of sleep owed, and the earliest realistic date they are even, in ten seconds a morning, without a spreadsheet or an account-and-wearable sleep app. | [open](https://sleep-ledger-el9.pages.dev) | [oliverinhalo/sleep-ledger](https://github.com/oliverinhalo/sleep-ledger) | 7/10 |
 
-**11 of 52 shipped · mean score 6.9/10**
+**12 of 52 shipped · mean score 6.9/10**
 
 Updated by `factory/scripts/ledger.sh`. Do not edit by hand.

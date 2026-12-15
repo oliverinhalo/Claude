@@ -167,6 +167,21 @@
       "signature_detail": "Daily number inside a progress ring, re-derived from the log every time",
       "paid_tier_hypothesis": "Multiple projects, sync across devices, export",
       "notes": "wordpace.pages.dev belongs to someone else; this app is at wordpace-76x.pages.dev. Verified by verify-live and a production core-loop plus offline-reload run."
+    },
+    {
+      "week": 12,
+      "slug": "sleep-ledger",
+      "name": "Sleep Ledger",
+      "category": "health-tool",
+      "sentence": "Sleep Ledger helps a shift worker or new parent keep a running tally of sleep owed, and the earliest realistic date they are even, in ten seconds a morning, without a spreadsheet or an account-and-wearable sleep app.",
+      "repo": "oliverinhalo/sleep-ledger",
+      "url": "https://sleep-ledger-el9.pages.dev",
+      "host": "cloudflare-pages",
+      "shipped": "2026-12-15",
+      "score": 7,
+      "signature_detail": "A ledger table with a running balance after every night, like a bank statement",
+      "paid_tier_hypothesis": "Multiple people, longer history, import from trackers",
+      "notes": ""
     }
   ]
 }

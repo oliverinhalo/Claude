@@ -196,3 +196,7 @@ Mark shipped ideas with `✅ <slug>` and rejected ones with `✗ <reason>` inlin
 ## Run 2026-12-07 (week 49)
 - **Word count by deadline** ✅ wordpace (writing-tool)
 - **Wordpace follow-ups** — multiple projects; cross-tab merge; sync; export log; Lighthouse measurement. *(writing-tool)*
+
+## Run 2026-12-15 (week 51)
+- **Sleep debt** ✅ sleep-ledger (health-tool)
+- **Sleep Ledger follow-ups** — mobile table reflow; multiple people; import from trackers; longer history; shift-pattern presets. *(health-tool)*
