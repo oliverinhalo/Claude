@@ -3,9 +3,9 @@
   "week": 12,
   "status": "in_progress",
   "started": "2026-12-15T04:02:48Z",
-  "updated": "2026-12-15T04:08:47Z",
-  "last_completed_phase": "gate",
-  "next_action": "Run qa agent (foreground), polish: og.png, README, Lighthouse, then publish.sh",
+  "updated": "2026-12-15T04:13:27Z",
+  "last_completed_phase": "polish",
+  "next_action": "Run publish.sh sleep-ledger --watch, verify-live, then ledger.sh add",
   "decisions": [],
   "blockers": [],
   "live_url": null
