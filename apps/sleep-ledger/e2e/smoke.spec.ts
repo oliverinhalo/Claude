@@ -67,3 +67,54 @@ test.describe('accessibility', () => {
     });
   }
 });
+
+test.describe('core loop', () => {
+  test('logs a night with the keyboard and survives a reload', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByText('Nothing logged yet.')).toBeVisible();
+    await page.getByLabel(/slept for/i).fill('5h30');
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('debt')).toHaveText('2h 30m');
+    await page.reload();
+    await expect(page.getByTestId('debt')).toHaveText('2h 30m');
+  });
+
+  test('example week then no horizontal scroll at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /try an example week/i }).click();
+    await expect(page.getByTestId('recovery')).toContainText('back to even');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test('exports a CSV', async ({ page }) => {
+    await page.goto('/');
+    await page.getByLabel(/slept for/i).fill('7h');
+    await page.keyboard.press('Enter');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Export CSV' }).click();
+    expect((await download).suggestedFilename()).toBe('sleep-ledger.csv');
+  });
+});
+
+test.describe('accessibility with data', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`has no serious violations with an example week in ${theme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto('/');
+      await page.getByRole('button', { name: /try an example week/i }).click();
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      const blocking = violations.filter(
+        (v) => v.impact === 'critical' || v.impact === 'serious',
+      );
+      expect(blocking, blocking.map((v) => `${v.id}: ${v.help}`).join('\n')).toEqual([]);
+    });
+  }
+});

@@ -4,8 +4,8 @@
   "description": "Log your nights; see your sleep debt and the earliest realistic date you're back to even.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfbfa",
-  "theme_color": "#0b0d10",
+  "background_color": "#faf9fc",
+  "theme_color": "#0c0b17",
   "icons": [
     {
       "src": "/favicon.svg",
