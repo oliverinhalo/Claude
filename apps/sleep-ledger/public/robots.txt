@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sleep-ledger.pages.dev/sitemap.xml
+Sitemap: https://sleep-ledger-el9.pages.dev/sitemap.xml

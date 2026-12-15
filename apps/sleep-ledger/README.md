@@ -2,7 +2,7 @@
 
 Log your nights; see how much sleep you owe and the earliest realistic date you are back to even.
 
-**[Open the app →](https://sleep-ledger.pages.dev)**
+**[Open the app →](https://sleep-ledger-el9.pages.dev)**
 
 No account. No tracking. Nothing leaves your browser.
 
