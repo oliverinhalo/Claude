@@ -1,6 +1,6 @@
-# **APP_NAME**
+# Sleep Ledger
 
-**APP_DESCRIPTION**
+Log your nights; see how much sleep you owe and the earliest realistic date you are back to even.
 
 **[Open the app →](https://sleep-ledger.pages.dev)**
 
@@ -10,11 +10,11 @@ No account. No tracking. Nothing leaves your browser.
 
 ## What it does
 
-<!-- Replace: two or three sentences a stranger understands, and a screenshot. -->
+Type how long you slept ("6h30", "6:30", "6.5" or "390") and Sleep Ledger keeps a running balance over the last 14 days. It shows the sleep you owe, a bar strip of each night against your need, a ledger table with the balance after every night, and the earliest date you are even if you sleep a set amount extra each night. Export the lot as CSV.
 
 ## Why it exists
 
-<!-- Replace: the specific problem, and what people do today instead. -->
+Shift workers and new parents lose sleep in uneven chunks. Sleep apps want a wearable, an account or a subscription; a spreadsheet works but nobody keeps it up. This takes ten seconds a morning and keeps everything on your device.
 
 ## Running it locally
 
@@ -35,7 +35,7 @@ npm run dev
 
 ## How it works
 
-<!-- Replace: the interesting mechanism, if there is one. -->
+Nights are keyed by wake date. Walking the 14-day window oldest to newest, `balance = max(0, balance + need − slept)`; days you did not log are skipped, never assumed, and oversleeping clears debt but cannot build a credit. Recovery is `ceil(debt / extra)` nights from today. See `src/lib/debt.ts` and `docs/SPEC.md`. This is arithmetic on your own numbers, not medical advice.
 
 Everything runs client-side. State is persisted to `localStorage` through a
 versioned store that migrates old data and recovers from corrupt data rather
@@ -43,7 +43,9 @@ than failing — see `src/lib/storage.ts`.
 
 ## Roadmap
 
-<!-- Replace: what a heavier user would want next. -->
+- Several people or profiles
+- Import from other sleep trackers
+- A longer history view
 
 ## Licence
 

@@ -29,12 +29,22 @@ describe('parseDuration', () => {
     expect(parseDuration(input)).toBe(expected);
   });
 
-  it.each(['', '   ', '0', '-3', 'abc', '1,5,3', '17h', '1000', '6h75x', '6:5'])(
-    'rejects %j',
-    (input) => {
-      expect(parseDuration(input)).toBeNull();
-    },
-  );
+  it.each([
+    '',
+    '   ',
+    '0',
+    '-3',
+    'abc',
+    '1,5,3',
+    '17h',
+    '1000',
+    '6h75x',
+    '6:5',
+    '6:75',
+    '6h70',
+  ])('rejects %j', (input) => {
+    expect(parseDuration(input)).toBeNull();
+  });
 });
 
 describe('debt', () => {

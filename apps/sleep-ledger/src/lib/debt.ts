@@ -87,6 +87,8 @@ export function parseDuration(text: string): number | null {
   let m = /^(\d{1,2})h(?:(\d{1,2})m?)?$/.exec(t);
   if (m) minutes = Number(m[1]) * 60 + Number(m[2] ?? 0);
   else if ((m = /^(\d{1,2}):(\d{2})$/.exec(t))) minutes = Number(m[1]) * 60 + Number(m[2]);
+  // Minutes past 59 ("6:75", "6h70") are a typo, not a duration.
+  if (m && m[2] !== undefined && /[h:]/.test(t) && Number(m[2]) > 59) return null;
   else if ((m = /^(\d{1,3})m(?:in|ins)?$/.exec(t))) minutes = Number(m[1]);
   else if ((m = /^(\d{1,2})[.,](\d{1,2})$/.exec(t))) {
     minutes = Math.round(Number(`${m[1]}.${m[2]}`) * 60);

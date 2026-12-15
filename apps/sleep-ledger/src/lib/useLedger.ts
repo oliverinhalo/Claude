@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { addDays, toKey } from './dates';
-import { buildLedger, debtMinutes, recovery, weekAverage, toCsv, MAX_NIGHT_MIN } from './debt';
+import {
+  buildLedger,
+  debtMinutes,
+  recovery,
+  weekAverage,
+  toCsv,
+  MAX_NIGHT_MIN,
+  WINDOW_DAYS,
+} from './debt';
 import { DEFAULT_STATE, exampleNights, store, type LedgerState } from './state';
 
 export interface Removed {
@@ -51,6 +59,8 @@ export function useLedger() {
   const logNight = useCallback(
     (date: string, minutes: number): string | null => {
       if (date > today) return "That date hasn't happened yet.";
+      if (date < addDays(today, 1 - WINDOW_DAYS))
+        return `Sleep Ledger only counts the last ${WINDOW_DAYS} nights, so that date is too old to log.`;
       if (minutes < 1 || minutes > MAX_NIGHT_MIN)
         return 'That is outside 1 minute to 16 hours.';
       setRemoved(null);
