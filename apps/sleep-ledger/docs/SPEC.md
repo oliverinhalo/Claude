@@ -62,9 +62,9 @@ Invalid shape, out-of-range value, or malformed date key → whole state rejecte
 
 ## The four states
 
-| State   | Behaviour |
-| ------- | --------- |
-| Empty   | Headline reads "Nothing logged yet." Button "Try an example week" fills a realistic week (marked as example). Form is ready. |
+| State   | Behaviour                                                                                                                                                  |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Empty   | Headline reads "Nothing logged yet." Button "Try an example week" fills a realistic week (marked as example). Form is ready.                               |
 | Error   | Inline validation message under the field (e.g. "Try 6h30, 6:30 or 6.5"). Corrupt storage: notice "Your saved data couldn't be read, so we started fresh." |
-| Slow    | Everything is local and synchronous; there is no spinner. The only async piece is the service worker, which never blocks. |
-| Offline | Fully functional. Footer notes it. Service worker caches the shell. |
+| Slow    | Everything is local and synchronous; there is no spinner. The only async piece is the service worker, which never blocks.                                  |
+| Offline | Fully functional. Footer notes it. Service worker caches the shell.                                                                                        |

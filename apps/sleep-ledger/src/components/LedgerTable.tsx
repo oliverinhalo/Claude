@@ -15,7 +15,12 @@ const btn =
 export function LedgerTable({ rows, today, onEdit, onRemove }: Props) {
   const newestFirst = [...rows].reverse();
   return (
-    <div className="overflow-x-auto">
+    <div
+      className="relative overflow-x-auto"
+      role="region"
+      aria-label="Nights table, scrolls sideways on narrow screens"
+      tabIndex={0}
+    >
       <table className="w-full border-collapse text-left tnum">
         <caption className="sr-only">
           Your last 14 nights, newest first, with the running balance of sleep owed.
