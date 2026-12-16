@@ -5,6 +5,8 @@ import { formatDuration, parseDuration } from '../lib/debt';
 export interface LogFormHandle {
   /** Load a date (and optionally its minutes) into the form and focus the duration field. */
   prefill: (date: string, minutes?: number) => void;
+  /** A night was removed: if the form is still showing its loaded value, clear it. */
+  forget: (date: string) => void;
 }
 
 interface Props {
@@ -40,6 +42,12 @@ export const LogForm = forwardRef<LogFormHandle, Props>(function LogForm(
       setText(minutes === undefined ? '' : formatDuration(minutes).replace(/ /g, ''));
       setError(null);
       durationRef.current?.focus();
+    },
+    forget: (d) => {
+      if (d === date) {
+        setText('');
+        setError(null);
+      }
     },
   }));
 

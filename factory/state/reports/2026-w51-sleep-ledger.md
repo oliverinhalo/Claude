@@ -19,3 +19,7 @@ Lighthouse not measured; pm/architect review agents not run (spec was small); mu
 
 ## Score: 7/10
 Works, tested, verified live (core loop driven in production). Would do differently: run the real ideation pass, measure Lighthouse, reflow the table on mobile.
+
+## Follow-up run (2026-12-16, CONTINUE mode)
+Lighthouse measured against the live URL (mobile default): 100/100/100/100. That gap is closed.
+Fixed the open "form keeps its prefill after Edit then Remove" bug (`LogForm.forget`, with a regression test). Bare `0.5` reading as 30 minutes is the documented decimal-hours format, so I left it. Gate 9/9. Still open: table scrolls sideways at 320px; the ideation debt.

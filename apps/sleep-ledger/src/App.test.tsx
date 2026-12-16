@@ -76,6 +76,16 @@ describe('Sleep Ledger core loop', () => {
     expect(screen.getByTestId('debt')).toHaveTextContent('3h');
   });
 
+  it('clears the form when the night it was editing is removed', async () => {
+    render(<App />);
+    const field = screen.getByLabelText(/slept for/i);
+    await userEvent.type(field, '5h{Enter}');
+    await userEvent.click(screen.getByRole('button', { name: /edit/i }));
+    expect(field).toHaveValue('5h');
+    await userEvent.click(screen.getByRole('button', { name: /remove/i }));
+    expect(field).toHaveValue('');
+  });
+
   it('recomputes when the need changes, and persists it', async () => {
     render(<App />);
     await userEvent.type(screen.getByLabelText(/slept for/i), '7h{Enter}');

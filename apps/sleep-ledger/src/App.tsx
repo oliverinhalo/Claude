@@ -114,7 +114,10 @@ export function App() {
                 rows={ledger.rows}
                 today={ledger.today}
                 onEdit={(d, m) => form.current?.prefill(d, m)}
-                onRemove={ledger.removeNight}
+                onRemove={(d) => {
+                  ledger.removeNight(d);
+                  form.current?.forget(d);
+                }}
               />
             </div>
             <div aria-live="polite" className="min-h-0">
