@@ -23,3 +23,6 @@ Works, tested, verified live (core loop driven in production). Would do differen
 ## Follow-up run (2026-12-16, CONTINUE mode)
 Lighthouse measured against the live URL (mobile default): 100/100/100/100. That gap is closed.
 Fixed the open "form keeps its prefill after Edit then Remove" bug (`LogForm.forget`, with a regression test). Bare `0.5` reading as 30 minutes is the documented decimal-hours format, so I left it. Gate 9/9. Still open: table scrolls sideways at 320px; the ideation debt.
+
+## Follow-up run 2 (2026-12-16, CONTINUE mode)
+Table now fits at 320px without sideways scrolling: "Vs need" column is hidden below `sm` (the Owed balance and Slept still show) and row actions stack. Gate 9/9. Ideation debt still owed.

@@ -18,7 +18,7 @@ export function LedgerTable({ rows, today, onEdit, onRemove }: Props) {
     <div
       className="relative overflow-x-auto"
       role="region"
-      aria-label="Nights table, scrolls sideways on narrow screens"
+      aria-label="Nights table"
       tabIndex={0}
     >
       <table className="w-full border-collapse text-left tnum">
@@ -33,7 +33,7 @@ export function LedgerTable({ rows, today, onEdit, onRemove }: Props) {
             <th scope="col" className="py-2 pr-3 font-medium">
               Slept
             </th>
-            <th scope="col" className="py-2 pr-3 font-medium">
+            <th scope="col" className="hidden py-2 pr-3 font-medium sm:table-cell">
               Vs need
             </th>
             <th scope="col" className="py-2 pr-3 text-right font-medium">
@@ -70,24 +70,26 @@ export function LedgerTable({ rows, today, onEdit, onRemove }: Props) {
                   <>
                     <td className="py-1 pr-3 whitespace-nowrap">{formatDuration(r.slept)}</td>
                     <td
-                      className={`py-1 pr-3 whitespace-nowrap ${(r.shortBy ?? 0) > 0 ? 'text-[var(--warn)]' : 'text-[var(--success)]'}`}
+                      className={`hidden py-1 pr-3 whitespace-nowrap sm:table-cell ${(r.shortBy ?? 0) > 0 ? 'text-[var(--warn)]' : 'text-[var(--success)]'}`}
                     >
                       {formatDelta(-(r.shortBy ?? 0))}
                     </td>
                     <td className="py-1 pr-3 text-right font-medium whitespace-nowrap">
                       {r.balance === 0 ? '—' : formatDuration(r.balance)}
                     </td>
-                    <td className="py-1 text-right whitespace-nowrap">
-                      <button
-                        type="button"
-                        className={btn}
-                        onClick={() => onEdit(r.date, r.slept ?? undefined)}
-                      >
-                        Edit<span className="sr-only"> {formatDay(r.date)}</span>
-                      </button>
-                      <button type="button" className={btn} onClick={() => onRemove(r.date)}>
-                        Remove<span className="sr-only"> {formatDay(r.date)}</span>
-                      </button>
+                    <td className="py-1 text-right">
+                      <div className="flex flex-col items-end sm:flex-row sm:justify-end">
+                        <button
+                          type="button"
+                          className={btn}
+                          onClick={() => onEdit(r.date, r.slept ?? undefined)}
+                        >
+                          Edit<span className="sr-only"> {formatDay(r.date)}</span>
+                        </button>
+                        <button type="button" className={btn} onClick={() => onRemove(r.date)}>
+                          Remove<span className="sr-only"> {formatDay(r.date)}</span>
+                        </button>
+                      </div>
                     </td>
                   </>
                 )}
