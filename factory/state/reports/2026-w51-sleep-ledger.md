@@ -26,3 +26,6 @@ Fixed the open "form keeps its prefill after Edit then Remove" bug (`LogForm.for
 
 ## Follow-up run 2 (2026-12-16, CONTINUE mode)
 Table now fits at 320px without sideways scrolling: "Vs need" column is hidden below `sm` (the Owed balance and Slept still show) and row actions stack. Gate 9/9. Ideation debt still owed.
+
+## Follow-up run (2026-12-18, CONTINUE mode)
+Inbox and queue empty, no interrupted run. Latest app (sleep-ledger) has its ladder climbed; lowest score (ai-detector, 6) is blocked on a trained model and real labelled data, a multi-run job. No changes made. Remaining debt: the 40-candidate ideation pass before the next new app.
