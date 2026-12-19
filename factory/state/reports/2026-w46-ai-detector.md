@@ -30,3 +30,6 @@ Added a fifth detector (Specificity: no figures/names/quotes), ~10 more stock-ph
 Before (29 passages): AUC 0.981 but 1 human flagged Likely AI, 1 casual AI missed; tune accuracy 0.88.
 After: tune AUC 1.00, holdout 0.97, **blind (10 passages written after tuning) AUC 0.84, accuracy 0.70, 0/5 humans flagged, 2/5 AI missed**. Tune/holdout numbers are optimistic (I saw them while tuning). The corpus is authored by me, not real-world text, so none of this validates real accuracy. Gate 9/9; live verified (verify-live all green).
 Still not done: a trained model; real labelled data. Score stays 6 — fewer false accusations, still heuristics.
+
+## Continue run (2026-12-19)
+Inbox empty, queue empty, no in-progress checkpoint. Lowest-scored app is ai-detector (6); its remaining gap needs real labelled data and a trained model, a multi-run job that should not be rushed. Nothing further changed.
